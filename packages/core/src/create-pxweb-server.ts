@@ -42,7 +42,10 @@ export function createPxwebServer(
 ): McpServer {
   const server = new McpServer(
     { name: preset.name, title: preset.title, version: preset.version },
-    { instructions: `${preset.instructions}\n\n${SEARCH_FIRST}` }
+    {
+      instructions: `${preset.instructions}\n\n${SEARCH_FIRST}`,
+      capabilities: { tools: { listChanged: false } }
+    }
   );
   registerSearchTools(server, client, preset);
   registerTableTools(server, client, preset);

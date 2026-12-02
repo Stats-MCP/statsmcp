@@ -1,5 +1,6 @@
 import { writeSnapshot } from '@statsmcp/core';
 import { afterEach, describe, expect, inject, it, vi } from 'vitest';
+import { z } from 'zod';
 
 import { HOSTED_PATHS, handleRequest, type Env } from '@/index';
 
@@ -82,6 +83,22 @@ function envWithBucket(): Env {
   };
 }
 
+const initializeSchema = z.object({
+  result: z.object({
+    capabilities: z.object({
+      tools: z.object({ listChanged: z.boolean().optional() }).optional()
+    })
+  })
+});
+
+function jsonRpcMessage(raw: string): unknown {
+  const line = raw
+    .split('\n')
+    .map((text) => text.replace(/^data: /, ''))
+    .find((text) => text.startsWith('{'));
+  return JSON.parse(line ?? raw);
+}
+
 describe('worker', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
@@ -116,6 +133,38 @@ describe('worker', () => {
     expect(response.headers.get('access-control-allow-origin')).toBe('*');
     expect(limit).toHaveBeenCalledWith({ key: '203.0.113.7' });
   });
+
+  it.each(['/si/mcp', '/mcp'])(
+    'does not advertise tool list changes for %s',
+    async (path) => {
+      vi.stubGlobal('caches', { default: {} });
+      const initialize = new Request(`https://mcp.example${path}`, {
+        method: 'POST',
+        headers: mcpRequest('POST', path).headers,
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 1,
+          method: 'initialize',
+          params: {
+            protocolVersion: '2025-06-18',
+            capabilities: {},
+            clientInfo: { name: 'test', version: '1.0.0' }
+          }
+        })
+      });
+
+      const response = await handleRequest(
+        initialize,
+        envWith(vi.fn<RateLimit['limit']>(async () => ({ success: true }))),
+        waitUntil
+      );
+      const { result } = initializeSchema.parse(
+        jsonRpcMessage(await response.text())
+      );
+
+      expect(result.capabilities.tools?.listChanged).toBe(false);
+    }
+  );
 
   it('serves the request without logging when the rate limiter fails', async () => {
     // tools/list never reads the cache, so an empty Cache API stub is enough.
