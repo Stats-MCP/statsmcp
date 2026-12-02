@@ -1,5 +1,12 @@
 # @statsmcp/ssb
 
+## 0.7.1
+
+### Patch Changes
+
+- Updated dependencies [[`e67b490`](https://github.com/Stats-MCP/statsmcp/commit/e67b490f555fbb48807c0710d995d95c9395991c)]:
+  - @statsmcp/core@0.7.1
+
 ## 0.7.0
 
 ### Patch Changes
