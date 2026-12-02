@@ -112,7 +112,10 @@ export function createMultiServer(
 
   const server = new McpServer(
     { name: options.name, title: options.title, version: options.version },
-    { instructions: INSTRUCTIONS }
+    {
+      instructions: INSTRUCTIONS,
+      capabilities: { tools: { listChanged: false } }
+    }
   );
 
   server.registerTool(
