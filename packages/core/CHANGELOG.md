@@ -1,5 +1,11 @@
 # @statsmcp/core
 
+## 0.7.1
+
+### Patch Changes
+
+- [#11](https://github.com/Stats-MCP/statsmcp/pull/11) [`e67b490`](https://github.com/Stats-MCP/statsmcp/commit/e67b490f555fbb48807c0710d995d95c9395991c) Thanks [@TadejPolajnar](https://github.com/TadejPolajnar)! - Stop advertising tool-list changes for static servers so modern clients do not open unnecessary subscription streams.
+
 ## 0.7.0
 
 ### Minor Changes
