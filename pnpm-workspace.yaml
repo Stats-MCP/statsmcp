@@ -4,9 +4,9 @@ packages:
 catalog:
   '@ai-sdk/anthropic': 4.0.82
   '@ai-sdk/openai': 4.0.96
-  '@changesets/changelog-github': 1.0.1
-  '@changesets/cli': 3.0.3
-  '@cloudflare/workers-types': 5.20261029.1
+  '@changesets/changelog-github': 2.0.1
+  '@changesets/cli': 3.1.0
+  '@cloudflare/workers-types': 5.20261202.1
   '@modelcontextprotocol/server': ^2.4.0
   '@types/node': 26.6.6
   ai: 7.0.143
