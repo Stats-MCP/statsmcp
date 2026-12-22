@@ -1,5 +1,13 @@
 # @statsmcp/eurostat
 
+## 0.7.2
+
+### Patch Changes
+
+- [`5d3d075`](https://github.com/Stats-MCP/statsmcp/commit/5d3d07502562beeb00e5e105bf04c384dca13998) Thanks [@TadejPolajnar](https://github.com/TadejPolajnar)! - Refresh the bundled table lists from the statistics offices (December 2026).
+- Updated dependencies []:
+  - @statsmcp/core@0.7.2
+
 ## 0.7.1
 
 ### Patch Changes

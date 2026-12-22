@@ -1,5 +1,12 @@
 # @statsmcp/ibge
 
+## 0.7.2
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @statsmcp/core@0.7.2
+
 ## 0.7.1
 
 ### Patch Changes
