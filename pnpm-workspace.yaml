@@ -11,12 +11,12 @@ catalog:
   '@types/node': 26.6.12
   ai: 7.0.143
   minisearch: ^7.2.0
-  oxfmt: 0.82.0
-  oxlint: 1.97.0
-  tsdown: 0.23.10
-  typescript: 7.0.2
+  oxfmt: 0.85.0
+  oxlint: 1.100.0
+  tsdown: 0.23.13
+  typescript: 7.1.2
   vitest: 5.1.2
-  wrangler: 4.173.1
+  wrangler: 4.177.0
   zod: ^4.6.7
 allowBuilds:
   esbuild: false
