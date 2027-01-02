@@ -1,5 +1,12 @@
 # @statsmcp/bdl
 
+## 0.8.0
+
+### Patch Changes
+
+- Updated dependencies [[`b8bfe47`](https://github.com/Stats-MCP/statsmcp/commit/b8bfe475d636a9888b010e485cdb1a273b97eecf)]:
+  - @statsmcp/core@0.8.0
+
 ## 0.7.2
 
 ### Patch Changes

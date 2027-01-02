@@ -7,7 +7,7 @@ const TERMS = 'https://stat.gov.lv/en/about-osp';
 export const csbPreset: PxwebPreset = {
   name: 'csb',
   title: 'Official Statistics Portal of Latvia (official statistics)',
-  version: '0.7.2',
+  version: '0.8.0',
   apiBaseUrl: 'https://data.stat.gov.lv/api/v1',
   database: ['OSP_PUB'],
   // The portal's own search index is months behind its tables.

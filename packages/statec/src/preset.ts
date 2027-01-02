@@ -13,7 +13,7 @@ export const statecPreset: PxwebPreset = {
   name: 'statec',
   title:
     'LUSTAT, the statistics portal of STATEC Luxembourg (official statistics)',
-  version: '0.7.2',
+  version: '0.8.0',
   apiBaseUrl: 'https://lustat.statec.lu/rest',
   api: 'sdmx',
   sdmxAgency: 'LU1',
