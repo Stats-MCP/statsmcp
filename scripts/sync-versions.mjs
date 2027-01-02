@@ -69,7 +69,8 @@ for (const dir of [
   'ibge',
   'osp',
   'bdl',
-  'bfs'
+  'bfs',
+  'csb'
 ]) {
   const version = await syncPresetVersion(dir);
   if (dir === 'sistat') await syncServerJson(dir, version);

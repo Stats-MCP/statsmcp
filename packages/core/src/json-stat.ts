@@ -25,6 +25,8 @@ export type JsonStatDataset = z.infer<typeof jsonStatDatasetSchema>;
 
 export interface FlatTable {
   label: string | undefined;
+  /** The body that publishes the data, when the API states it. */
+  source?: string;
   columns: string[];
   rows: (string | number | null)[][];
 }
@@ -75,6 +77,7 @@ export function flattenJsonStat(dataset: JsonStatDataset): FlatTable {
 
   return {
     label: dataset.label,
+    ...(dataset.source && { source: dataset.source }),
     columns: [...dims.map((dim) => dim.label), 'Value'],
     rows
   };

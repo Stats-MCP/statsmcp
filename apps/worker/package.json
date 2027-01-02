@@ -18,6 +18,7 @@
     "@statsmcp/bns": "workspace:*",
     "@statsmcp/cbs": "workspace:*",
     "@statsmcp/core": "workspace:*",
+    "@statsmcp/csb": "workspace:*",
     "@statsmcp/cso": "workspace:*",
     "@statsmcp/czso": "workspace:*",
     "@statsmcp/dst": "workspace:*",

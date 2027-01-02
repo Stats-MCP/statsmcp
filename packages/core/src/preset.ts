@@ -62,8 +62,11 @@ export interface PxwebPreset {
   /** pxweb-v1: time variables that the API does not flag with `time: true`. */
   timeVariables?: readonly string[];
   languages: readonly [string, ...string[]];
-  /** Appended to every tool result. Most statistics offices require it. */
-  attribution: (lang: string) => string;
+  /**
+   * Appended to every tool result. Most statistics offices require it. `authority` is the
+   * body that the API names as the source of a queried table, for portals of several bodies.
+   */
+  attribution: (lang: string, authority?: string) => string;
   /** Human-facing table page, cited next to the attribution. */
   tableUrl: (lang: string, tableId: string) => string;
   instructions: string;

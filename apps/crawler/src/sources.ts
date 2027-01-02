@@ -177,5 +177,17 @@ export const SOURCES: readonly CrawlSource[] = [
     },
     skipRefusedDatabases: true,
     ratePerSecond: 2
+  }),
+  // The Latvian portal allows 200 calls per 10 seconds. OSP_OD holds old censuses and
+  // one-off surveys.
+  pxwebTreeSource({
+    name: 'csb',
+    roots: {
+      lv: 'https://data.stat.gov.lv/api/v1',
+      en: 'https://data.stat.gov.lv/api/v1'
+    },
+    skipDatabases: ['OSP_OD'],
+    archiveFolder: /^A_/,
+    ratePerSecond: 5
   })
 ];

@@ -103,6 +103,22 @@ describe('pxwebTreeSource', () => {
     expect(paths.some((path) => path.includes('Popis'))).toBe(false);
   });
 
+  it('marks the tables in an archive folder as discontinued', async () => {
+    const source = pxwebTreeSource({
+      name: 'demo',
+      roots: { en: baseUrl },
+      skipDatabases: ['Popis 2003'],
+      archiveFolder: /^Indeksi/,
+      ratePerSecond: 100
+    });
+
+    const docs = await source.crawl('en', context());
+
+    expect(docs.filter((doc) => doc.discontinued).map((doc) => doc.id)).toEqual(
+      ['Cijene/Indeksi cijena/CPI01.px']
+    );
+  });
+
   it('makes each folder a checkpoint step and reuses saved steps without a request', async () => {
     const saved = new Map<string, unknown>();
     const recording: CrawlContext = {

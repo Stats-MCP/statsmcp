@@ -354,6 +354,17 @@ The server adds the source and the terms to every result, with a link to the STA
 
 This project is not affiliated with or endorsed by the Federal Statistical Office.
 
+## Official Statistics Portal (Latvia)
+
+The Official Statistics Portal of Latvia, run by the Central Statistical Bureau, publishes its statistics under [CC BY 4.0](https://stat.gov.lv/en/about-osp). You can use them "for non-commercial and commercial purposes, provided that the data source (responsible authority) and the official statistics portal are referenced". If you change the data, say so. Do not suggest that the authority approved your changes. The API allows 200 calls per 10 seconds.
+
+Different authorities publish on the portal. The API names the authority of each table, and the server puts it in the source line of each query result, with a link to the table:
+
+- `Avots: Centrālā statistikas pārvalde, Oficiālās statistikas portāls, CC BY 4.0 (…)` (Latvian)
+- `Source: Central Statistical Bureau of Latvia, Official Statistics Portal of Latvia, CC BY 4.0 (…)` (English)
+
+This project is not affiliated with or endorsed by the Central Statistical Bureau of Latvia.
+
 ## Singapore Department of Statistics
 
 SingStat datasets are made available under the [Singapore Open Data Licence](https://data.gov.sg/open-data-licence). You can use them for any purpose, including commercial use, if you credit the dataset, give the access date and link the licence. Do not suggest official status. The licence asks users to indemnify the agency against claims from their use.

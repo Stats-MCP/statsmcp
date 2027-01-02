@@ -39,7 +39,8 @@
       "@statsmcp/ibge",
       "@statsmcp/osp",
       "@statsmcp/bdl",
-      "@statsmcp/bfs"
+      "@statsmcp/bfs",
+      "@statsmcp/csb"
     ]
   ],
   "access": "public",

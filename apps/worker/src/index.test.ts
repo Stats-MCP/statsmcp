@@ -217,6 +217,8 @@ describe('worker', () => {
     ['/br/mcp', 'IBGE'],
     ['/lt/mcp', 'Official Statistics Portal of the State Data Agency'],
     ['/pl/mcp', 'Statistics Poland'],
+    ['/ch/mcp', 'Swiss Federal Statistical Office'],
+    ['/lv/mcp', 'Official statistics for Latvia'],
     ['/mcp', 'national statistics offices and Eurostat']
   ])('serves the %s server', async (path, instructionsPart) => {
     vi.stubGlobal('caches', { default: {} });

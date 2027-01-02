@@ -12,6 +12,8 @@ export interface PxwebTreeSourceOptions {
   skipDatabases?: readonly string[];
   /** The office lists every database in every language but refuses the ones a language does not have. */
   skipRefusedDatabases?: boolean;
+  /** Folder ids of the office's archive; tables below them are marked as discontinued. */
+  archiveFolder?: RegExp;
   maxFolders?: number;
 }
 
@@ -108,6 +110,9 @@ export function pxwebTreeSource(options: PxwebTreeSourceOptions): CrawlSource {
             );
           }
           const path = folder.ids.join('/');
+          const archived = folder.ids.some((id) =>
+            options.archiveFolder?.test(id)
+          );
           const nodes = await step(`folder:${path}`, nodesSchema, () =>
             getJson(
               fetch,
@@ -136,7 +141,8 @@ export function pxwebTreeSource(options: PxwebTreeSourceOptions): CrawlSource {
               id,
               title: label,
               path: folder.labels,
-              ...(node.updated ? { updated: node.updated } : {})
+              ...(node.updated ? { updated: node.updated } : {}),
+              ...(archived ? { discontinued: true } : {})
             });
           }
         }

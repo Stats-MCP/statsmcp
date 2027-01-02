@@ -11,6 +11,7 @@ import {
   createPresetServer,
   type PxwebPreset
 } from '@statsmcp/core';
+import { csbPreset } from '@statsmcp/csb';
 import { csoPreset } from '@statsmcp/cso';
 import { czsoPreset } from '@statsmcp/czso';
 import { dstPreset } from '@statsmcp/dst';
@@ -66,7 +67,8 @@ export const PRESETS = {
   br: ibgePreset,
   lt: ospPreset,
   pl: bdlPreset,
-  ch: bfsPreset
+  ch: bfsPreset,
+  lv: csbPreset
 } as const satisfies Record<string, PxwebPreset>;
 
 export type CountryId = keyof typeof PRESETS;

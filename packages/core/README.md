@@ -50,20 +50,20 @@ The server has three tools: `search_tables`, `get_table_metadata` and `query_tab
 
 ## Preset fields
 
-| Field           | Description                                                                                                                                              |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`          | Server name that the MCP client sees.                                                                                                                    |
-| `title`         | Display name.                                                                                                                                            |
-| `version`       | Server version.                                                                                                                                          |
-| `apiBaseUrl`    | API root, without the language segment. If each language has its own root, use an object, for example `{ en: '…/pxen/api/v1', is: '…/pxis/api/v1' }`.    |
-| `database`      | Optional. Path segment after the language: `Data` (default) on SiStat, `table` on SSB, `StatFin` on StatFin.                                             |
-| `languages`     | Language codes. The first one is the default.                                                                                                            |
-| `attribution`   | Source line for a language. It is added to every result.                                                                                                 |
-| `tableUrl`      | Link in table results. It gets the language and the table ID.                                                                                            |
-| `instructions`  | Instructions for the model, sent when the client connects.                                                                                               |
-| `maxCells`      | Maximum number of cells in one query. Larger queries are refused.                                                                                        |
-| `searchLimit`   | Default number of search results.                                                                                                                        |
-| `searchAliases` | Optional. Per language, `{ terms, query }` pairs. If the query contains a term, the server also searches for `query`, for example `salary` → `earnings`. |
+| Field           | Description                                                                                                                                                 |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`          | Server name that the MCP client sees.                                                                                                                       |
+| `title`         | Display name.                                                                                                                                               |
+| `version`       | Server version.                                                                                                                                             |
+| `apiBaseUrl`    | API root, without the language segment. If each language has its own root, use an object, for example `{ en: '…/pxen/api/v1', is: '…/pxis/api/v1' }`.       |
+| `database`      | Optional. Path segment after the language: `Data` (default) on SiStat, `table` on SSB, `StatFin` on StatFin.                                                |
+| `languages`     | Language codes. The first one is the default.                                                                                                               |
+| `attribution`   | Source line for a language. It is added to every result. For a query, it also gets the body that the API names as the source of the table, if there is one. |
+| `tableUrl`      | Link in table results. It gets the language and the table ID.                                                                                               |
+| `instructions`  | Instructions for the model, sent when the client connects.                                                                                                  |
+| `maxCells`      | Maximum number of cells in one query. Larger queries are refused.                                                                                           |
+| `searchLimit`   | Default number of search results.                                                                                                                           |
+| `searchAliases` | Optional. Per language, `{ terms, query }` pairs. If the query contains a term, the server also searches for `query`, for example `salary` → `earnings`.    |
 
 ## Other exports
 

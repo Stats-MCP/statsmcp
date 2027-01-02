@@ -16,6 +16,7 @@ import {
   type PxwebPreset,
   type SnapshotReader
 } from '@statsmcp/core';
+import { csbPreset } from '@statsmcp/csb';
 import { csoPreset } from '@statsmcp/cso';
 import { czsoPreset } from '@statsmcp/czso';
 import { dstPreset } from '@statsmcp/dst';
@@ -187,7 +188,8 @@ const COUNTRIES: readonly HostedCountry[] = [
     snapshots: true,
     clientId: (env) => env.BDL_CLIENT_ID
   },
-  { code: 'ch', preset: bfsPreset, agent: 'bfs-mcp', snapshots: true }
+  { code: 'ch', preset: bfsPreset, agent: 'bfs-mcp', snapshots: true },
+  { code: 'lv', preset: csbPreset, agent: 'csb-mcp', snapshots: true }
 ];
 
 function serverOptions(

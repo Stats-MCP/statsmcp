@@ -57,8 +57,13 @@ export function queryTableDescription(maxCells: number): string {
   return `Get data from a table as CSV with readable labels. For each variable, give value codes from get_table_metadata, or "latest" for the most recent N periods. Results above ${maxCells} cells, or too large for the context, are refused with advice on how to narrow the query.`;
 }
 
-function sourceLine(preset: PxwebPreset, language: string, id: string): string {
-  return `${preset.attribution(language)}, table ${id}: ${preset.tableUrl(language, id)}`;
+function sourceLine(
+  preset: PxwebPreset,
+  language: string,
+  id: string,
+  authority?: string
+): string {
+  return `${preset.attribution(language, authority)}, table ${id}: ${preset.tableUrl(language, id)}`;
 }
 
 export function getTableMetadata(
@@ -104,7 +109,7 @@ export function queryTable(
     }
     const header = `${table.label ?? metadata.title}. ${table.rows.length} rows.`;
     return textResult(
-      `${header}\n\n${csv}\n\n${sourceLine(preset, args.lang, args.tableId)}`
+      `${header}\n\n${csv}\n\n${sourceLine(preset, args.lang, args.tableId, table.source)}`
     );
   });
 }
