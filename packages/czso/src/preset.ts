@@ -15,7 +15,7 @@ export const czsoPreset: PxwebPreset = {
   name: 'czso',
   title:
     'DataStat, the database of the Czech Statistical Office (official statistics)',
-  version: '0.7.2',
+  version: '0.8.0',
   apiBaseUrl: 'https://data.csu.gov.cz/api',
   api: 'czso',
   languages: ['cs', 'en'],
